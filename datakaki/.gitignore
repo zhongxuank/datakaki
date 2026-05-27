@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+data/raw/
+ai/index/
+.DS_Store
+*.parquet.tmp

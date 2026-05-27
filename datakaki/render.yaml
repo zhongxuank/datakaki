@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: datakaki-poc
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: ENABLE_AI
+        value: false
+      - key: USE_KEYWORD_SEARCH
+        value: true
+      - key: PORT
+        value: 8050

@@ -1,0 +1,145 @@
+datasets:
+- dataset_id: d_6a384c5f4d719f33619563b27091b8fb
+  title: Daily Air Temperature by Weather Station
+  description: 'Daily average air temperature from NEA weather stations. Compare heat
+    trends across Singapore and overlay with rainfall or housing data where dates
+    align.
+
+    '
+  source_agency: NEA
+  topics:
+  - environment
+  - weather
+  - climate
+  viz_profile: both
+  cleaner: weather
+  metric: temperature_c
+  aggregation: daily_station_mean
+  fetch:
+    date_range:
+    - '2019-01-01'
+    - '2019-01-03'
+  join_keys:
+  - name: date
+    type: date
+    format: '%Y-%m-%d'
+  - name: station_id
+    type: string
+    standard: NEA weather station code
+  - name: year_month
+    type: string
+    standard: ISO year-month (YYYY-MM)
+  columns:
+  - name: temperature_c
+    original_name: reading_value
+    description: Daily mean dry-bulb air temperature at the station
+    unit: deg C
+    dtype: float64
+  - name: station_name
+    original_name: station_name
+    description: Human-readable name of the NEA weather station
+    dtype: string
+  - name: location_longitude
+    description: Longitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64
+  - name: location_latitude
+    description: Latitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64
+- dataset_id: d_9e7de44094f876f6804b8b5bcee45c81
+  title: Daily Rainfall by Weather Station
+  description: 'Daily total rainfall recorded at NEA weather stations across Singapore.
+    Useful for spotting wet seasons, comparing neighbourhoods, and relating rainfall
+    to other environmental or housing trends.
+
+    '
+  source_agency: NEA
+  topics:
+  - environment
+  - weather
+  - climate
+  viz_profile: both
+  cleaner: weather
+  metric: rainfall_mm
+  aggregation: daily_station_sum
+  fetch:
+    date_range:
+    - '2020-01-01'
+    - '2020-01-03'
+  join_keys:
+  - name: date
+    type: date
+    format: '%Y-%m-%d'
+  - name: station_id
+    type: string
+    standard: NEA weather station code
+  - name: year_month
+    type: string
+    standard: ISO year-month (YYYY-MM)
+  columns:
+  - name: rainfall_mm
+    original_name: reading_value
+    description: Total rainfall at the station for the day, summed from 5-minute readings
+    unit: mm
+    dtype: float64
+  - name: station_name
+    original_name: station_name
+    description: Human-readable name of the NEA weather station
+    dtype: string
+  - name: location_longitude
+    description: Longitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64
+  - name: location_latitude
+    description: Latitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64
+- dataset_id: d_b51323a474ba789fb4cc3db58a3116d4
+  title: HDB Median Resale Prices by Town
+  description: 'Median resale prices for HDB flats, broken down by town and flat type.
+    Shows how housing affordability varies across Singapore and can be explored alongside
+    environmental or demographic datasets.
+
+    '
+  source_agency: HDB
+  topics:
+  - housing
+  - economy
+  - geography
+  viz_profile: geo
+  cleaner: hdb_resale
+  flat_type_filter:
+  - 3-room
+  - 4-room
+  - 5-room
+  fetch:
+    max_rows: 5000
+  join_keys:
+  - name: date
+    type: date
+    format: '%Y-%m-%d'
+  - name: town_slug
+    type: string
+    standard: Normalised HDB town name
+  - name: year_month
+    type: string
+    standard: ISO year-month (YYYY-MM)
+  columns:
+  - name: price
+    original_name: price
+    description: Median resale price for registered applications in the quarter
+    unit: SGD
+    dtype: float64
+  - name: town
+    original_name: town
+    description: HDB town where the resale transactions occurred
+    dtype: string
+  - name: flat_type
+    original_name: flat_type
+    description: HDB flat type (e.g. 3-room, 4-room)
+    dtype: string
+  - name: quarter
+    original_name: quarter
+    description: Reporting quarter in YYYY-Q# format
+    dtype: string

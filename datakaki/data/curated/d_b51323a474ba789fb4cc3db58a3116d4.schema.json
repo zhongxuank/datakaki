@@ -1,0 +1,19 @@
+{
+  "dataset_id": "d_b51323a474ba789fb4cc3db58a3116d4",
+  "columns": {
+    "town": "str",
+    "town_slug": "str",
+    "date": "datetime64[us]",
+    "price": "float64",
+    "flat_type": "str",
+    "quarter": "str",
+    "year": "int32",
+    "year_month": "str"
+  },
+  "row_count": 25,
+  "join_keys": [
+    "date",
+    "town_slug",
+    "year_month"
+  ]
+}

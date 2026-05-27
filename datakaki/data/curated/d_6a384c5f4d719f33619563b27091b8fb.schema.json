@@ -1,0 +1,21 @@
+{
+  "dataset_id": "d_6a384c5f4d719f33619563b27091b8fb",
+  "columns": {
+    "date": "datetime64[us]",
+    "station_id": "str",
+    "station_name": "str",
+    "location_longitude": "float64",
+    "location_latitude": "float64",
+    "temperature_c": "float64",
+    "series": "str",
+    "year": "int32",
+    "month": "int32",
+    "year_month": "str"
+  },
+  "row_count": 46,
+  "join_keys": [
+    "date",
+    "station_id",
+    "year_month"
+  ]
+}

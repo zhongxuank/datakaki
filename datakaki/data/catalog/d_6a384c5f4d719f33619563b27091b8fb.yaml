@@ -1,0 +1,41 @@
+dataset_id: d_6a384c5f4d719f33619563b27091b8fb
+title: Daily Air Temperature by Weather Station
+description: >
+  Daily average air temperature from NEA weather stations. Compare heat trends
+  across Singapore and overlay with rainfall or housing data where dates align.
+source_agency: NEA
+topics: [environment, weather, climate]
+viz_profile: both
+cleaner: weather
+metric: temperature_c
+aggregation: daily_station_mean
+fetch:
+  date_range: ["2019-01-01", "2019-01-03"]
+join_keys:
+  - name: date
+    type: date
+    format: "%Y-%m-%d"
+  - name: station_id
+    type: string
+    standard: NEA weather station code
+  - name: year_month
+    type: string
+    standard: ISO year-month (YYYY-MM)
+columns:
+  - name: temperature_c
+    original_name: reading_value
+    description: Daily mean dry-bulb air temperature at the station
+    unit: deg C
+    dtype: float64
+  - name: station_name
+    original_name: station_name
+    description: Human-readable name of the NEA weather station
+    dtype: string
+  - name: location_longitude
+    description: Longitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64
+  - name: location_latitude
+    description: Latitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64

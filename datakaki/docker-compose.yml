@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8050:8050"
+    environment:
+      - ENABLE_AI=false
+      - PORT=8050

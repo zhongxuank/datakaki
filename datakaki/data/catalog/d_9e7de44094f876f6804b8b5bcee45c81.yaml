@@ -1,0 +1,42 @@
+dataset_id: d_9e7de44094f876f6804b8b5bcee45c81
+title: Daily Rainfall by Weather Station
+description: >
+  Daily total rainfall recorded at NEA weather stations across Singapore.
+  Useful for spotting wet seasons, comparing neighbourhoods, and relating
+  rainfall to other environmental or housing trends.
+source_agency: NEA
+topics: [environment, weather, climate]
+viz_profile: both
+cleaner: weather
+metric: rainfall_mm
+aggregation: daily_station_sum
+fetch:
+  date_range: ["2020-01-01", "2020-01-03"]
+join_keys:
+  - name: date
+    type: date
+    format: "%Y-%m-%d"
+  - name: station_id
+    type: string
+    standard: NEA weather station code
+  - name: year_month
+    type: string
+    standard: ISO year-month (YYYY-MM)
+columns:
+  - name: rainfall_mm
+    original_name: reading_value
+    description: Total rainfall at the station for the day, summed from 5-minute readings
+    unit: mm
+    dtype: float64
+  - name: station_name
+    original_name: station_name
+    description: Human-readable name of the NEA weather station
+    dtype: string
+  - name: location_longitude
+    description: Longitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64
+  - name: location_latitude
+    description: Latitude (WGS84) of the weather station
+    unit: degrees
+    dtype: float64

@@ -1,0 +1,30 @@
+[
+  {
+    "left": "d_6a384c5f4d719f33619563b27091b8fb",
+    "right": "d_9e7de44094f876f6804b8b5bcee45c81",
+    "shared_keys": [
+      "date",
+      "station_id",
+      "year_month"
+    ],
+    "compatible": true
+  },
+  {
+    "left": "d_6a384c5f4d719f33619563b27091b8fb",
+    "right": "d_b51323a474ba789fb4cc3db58a3116d4",
+    "shared_keys": [
+      "date",
+      "year_month"
+    ],
+    "compatible": true
+  },
+  {
+    "left": "d_9e7de44094f876f6804b8b5bcee45c81",
+    "right": "d_b51323a474ba789fb4cc3db58a3116d4",
+    "shared_keys": [
+      "date",
+      "year_month"
+    ],
+    "compatible": true
+  }
+]
