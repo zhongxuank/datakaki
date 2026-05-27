@@ -11,7 +11,7 @@
 ## Curation decisions
 
 - **Weather data:** Raw 5-minute readings aggregated to daily station totals (rainfall) or means (temperature), plus a national average series for charting.
-- **Date window:** Two-week samples (Jan 1–14) to keep fetch time reasonable for PoC; expand `fetch.date_range` in YAML for production.
+- **Date window:** Three-day samples (Jan 1–3) to keep fetch time reasonable for PoC; expand `fetch.date_range` in YAML for production.
 - **HDB resale:** Filtered to 3–5 room flats; latest quarter snapshot used for map view.
 - **Join story:** Rainfall and temperature share `year_month` and schema but different years — visualiser overlays independent series. HDB joins on `year_month` conceptually for quarterly comparisons.
 
